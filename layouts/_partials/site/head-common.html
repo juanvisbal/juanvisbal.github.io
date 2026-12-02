@@ -1,5 +1,7 @@
 {{- /* <head> tags shared by every page (home.html and baseof.html). */ -}}
+{{ partial "site/csp.html" . }}
 {{ partial "site/theme-head.html" . }}
+  <link rel="icon" href="/images/favicons/favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicons/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicons/favicon-16x16.png">
   <link rel="shortcut icon" href="/favicon.ico">
@@ -27,4 +29,5 @@
   {{- with .OutputFormats.Get "markdown" }}
   <link rel="alternate" type="text/markdown" title="{{ i18n "markdownVersion" }}" href="{{ .RelPermalink }}" />
   {{- end }}
+  {{ partial "site/seo.html" . }}
   {{ partial "site/css.html" "styles.css" }}

@@ -15,4 +15,4 @@ bluesky:
 ---
 Thanks to the Nova, I’m rediscovering my love of (Pokémon) games.
 
-<img src="/blog/uploads/2026/thanks-to-the-nova-im.jpg" alt="Retroid Pocket Nova, GameCube colored, laying in the table running Crystal in Gen1Recomp with Voxel Mod.">
+<img src="/blog/uploads/2026/thanks-to-the-nova-im.jpg" alt="Retroid Pocket Nova, GameCube colored, laying in the table running Crystal in Gen1Recomp with Voxel Mod." width="1436" height="1077" loading="lazy" decoding="async">

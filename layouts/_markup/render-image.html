@@ -1,0 +1,11 @@
+<img src="{{ .Destination | safeURL }}"
+  {{- with .PlainText }} alt="{{ . }}"{{ else }} alt=""{{ end -}}
+  {{- with .Title }} title="{{ . }}"{{ end -}}
+  {{- if strings.HasPrefix .Destination "/" -}}
+    {{- $path := printf "static/%s" (strings.TrimPrefix "/" .Destination) -}}
+    {{- if fileExists $path -}}
+      {{- $config := images.Config $path -}}
+      width="{{ $config.Width }}" height="{{ $config.Height }}"
+    {{- end -}}
+  {{- end -}}
+  loading="lazy" decoding="async">

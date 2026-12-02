@@ -1,0 +1,31 @@
+{{- $canonical := partial "site/canonical.html" . -}}
+{{- $locale := site.Language.Locale | default site.Language.Lang -}}
+<link rel="canonical" href="{{ $canonical }}">
+<meta property="og:url" content="{{ $canonical }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="{{ $locale }}">
+<meta property="og:image:alt" content="{{ .Title | default site.Title }}">
+<meta name="robots" content="{{ if eq .Kind "404" }}noindex, follow{{ else }}index, follow{{ end }}">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1e">
+<link rel="manifest" href="/images/favicons/site.webmanifest">
+<link rel="sitemap" type="application/xml" href="{{ "sitemap.xml" | absURL }}">
+<link rel="api-catalog" type="application/linkset+json" href="{{ ".well-known/api-catalog" | absURL }}">
+<link rel="agent-skills" type="application/json" href="{{ ".well-known/agent-skills/index.json" | absURL }}">
+{{- with site.Home.OutputFormats.Get "llms" }}
+<link rel="describedby" type="text/markdown" href="{{ .Permalink }}">
+{{- end }}
+{{- if .Translations }}
+<link rel="alternate" hreflang="{{ $locale }}" href="{{ $canonical }}">
+{{- $englishURL := "" -}}
+{{- if eq site.Language.Lang "en" }}{{ $englishURL = $canonical }}{{ end -}}
+{{- range .Translations }}
+{{- $translationURL := replaceRE `index\.html$` "" .Permalink -}}
+<link rel="alternate" hreflang="{{ .Language.Locale | default .Language.Lang }}" href="{{ $translationURL }}">
+{{- if eq .Language.Lang "en" }}{{ $englishURL = $translationURL }}{{ end -}}
+{{- end }}
+{{- with $englishURL }}
+<link rel="alternate" hreflang="x-default" href="{{ . }}">
+{{- end }}
+{{- end }}
+<script type="application/ld+json">{{ partial "site/structured-data.html" . | safeJS }}</script>

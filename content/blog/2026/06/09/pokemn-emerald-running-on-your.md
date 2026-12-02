@@ -34,4 +34,4 @@ Pokemón Emerald running on your browser using WebAssembly! 🤯
 [https://pokeemerald.com](https://pokeemerald.com)
 
 
-<img src="/blog/uploads/2026/screenshot-2026-06-09-at-9.01.23pm.jpg" width="600" height="473" alt="">
+<img src="/blog/uploads/2026/screenshot-2026-06-09-at-9.01.23pm.jpg" width="600" height="473" alt="" loading="lazy" decoding="async">

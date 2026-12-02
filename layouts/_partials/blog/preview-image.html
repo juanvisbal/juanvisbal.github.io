@@ -1,0 +1,18 @@
+{{- /* Fetch and optimize a preview image, so readers don't contact the remote host for it. */ -}}
+{{- $url := . -}}
+{{- with try (resources.GetRemote $url) -}}
+  {{- with .Err -}}
+    {{- warnf "preview image: %s" . -}}
+  {{- else with .Value -}}
+    {{- $remote := . -}}
+    {{- with try ($remote.Process "webp q80") -}}
+      {{- with .Err -}}
+        {{- warnf "preview image: %s" . -}}
+      {{- else with .Value -}}
+        {{- $name := printf "blog/previews/%s.webp" (crypto.SHA256 $remote) -}}
+        {{- $local := resources.Copy $name . -}}
+        <img src="{{ $local.RelPermalink }}" alt="" width="{{ $local.Width }}" height="{{ $local.Height }}" loading="lazy" decoding="async">
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

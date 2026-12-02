@@ -1,15 +1,66 @@
 # Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/).
 
-# SocialSpec APIs (AboutSpec, ContactSpec, FollowSpec): readable from any site (CORS), with the
-# types the specs name.
+# Transport, framing, referrer, isolation and browser permissions for every response.
+# Content security is partly delivered from each page as a meta policy with a per-page hash.
+# X-Frame-Options and the frame-ancestors policy are the header-based clickjacking fallback.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"
+
+# Error pages must not enter search indexes.
+/404.html
+  X-Robots-Tag: noindex, follow
+/es/404.html
+  X-Robots-Tag: noindex, follow
+
+# Hugo fingerprints these assets, so they can be cached forever.
+/stylesheets/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/fontawesome/*
+  Cache-Control: public, max-age=31536000, immutable
+/og/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Correct media types and CORS where the machine-readable specs call for them.
 /.well-known/about.md
   Content-Type: text/markdown; charset=utf-8
   Access-Control-Allow-Origin: *
-
 /.well-known/contact.vcf
   Content-Type: text/vcard; charset=utf-8
   Access-Control-Allow-Origin: *
-
 /.well-known/following.opml
   Content-Type: text/x-opml; charset=utf-8
   Access-Control-Allow-Origin: *
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+/.well-known/agent-skills/index.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+/.well-known/agent-skills/juanvisbal/SKILL.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+/en/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+/es/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+/blog/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+/blog/feed.json
+  Content-Type: application/feed+json; charset=utf-8
+/blogroll.opml
+  Content-Type: text/x-opml; charset=utf-8
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+/es/*.md
+  Content-Type: text/markdown; charset=utf-8

@@ -20,6 +20,9 @@
 
 ## {{ i18n "llmsOptional" }}
 
+{{- with site.GetPage "/privacy" }}
+- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}): {{ .Params.llms }}
+{{- end }}
 - [{{ i18n "llmsResumePdf" }}]({{ site.Params.resumePdf | absURL }})
 - [{{ i18n "llmsBlogrollOpml" }}]({{ ((site.GetPage "/blogroll").OutputFormats.Get "opml").Permalink }})
 - [human.json]({{ "human.json" | absURL }}): {{ i18n "llmsHumanJson" }}

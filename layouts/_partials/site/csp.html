@@ -1,0 +1,8 @@
+{{- /* Per-page CSP: Hugo hashes the exact inline theme and JSON-LD bytes.
+   static/_headers adds frame-ancestors separately (it is ignored in meta tags). */ -}}
+{{- $json := partial "site/structured-data.html" . -}}
+{{- $jsonHash := crypto.SHA256 $json | encoding.HexDecode | encoding.Base64Encode -}}
+{{- $theme := `try{const theme=localStorage.getItem("color-scheme");if(theme==="light"||theme==="dark")document.querySelector('meta[name="color-scheme"]').content=theme}catch(e){}` -}}
+{{- $themeHash := crypto.SHA256 $theme | encoding.HexDecode | encoding.Base64Encode -}}
+{{- $csp := printf "default-src 'self'; script-src 'self' 'sha256-%s' 'sha256-%s'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://public.api.bsky.app https://social.lol; media-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'none'; upgrade-insecure-requests" $themeHash $jsonHash -}}
+<meta http-equiv="Content-Security-Policy" content="{{ $csp }}">

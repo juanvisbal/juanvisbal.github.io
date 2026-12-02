@@ -32,4 +32,4 @@ bluesky:
 ---
 Beyond obsessed with this giant HR Giger book I found at a local bookshop today.
 
-<img src="/blog/uploads/2026/fd9d6ecb-4607-482b-8015-6b910d532ca3.jpg" width="450" height="600" alt="A biography and art book about HR Giger featuring his work displayed on a wooden shelf. On the cover: dark, surreal, biomechanical with a central humanoid face and skeletal figures.">
+<img src="/blog/uploads/2026/fd9d6ecb-4607-482b-8015-6b910d532ca3.jpg" width="450" height="600" alt="A biography and art book about HR Giger featuring his work displayed on a wooden shelf. On the cover: dark, surreal, biomechanical with a central humanoid face and skeletal figures." loading="lazy" decoding="async">

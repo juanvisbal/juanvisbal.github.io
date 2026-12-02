@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "juanvisbal",
+      "type": "skill-md",
+      "description": "Read Juan Visbal's website, blog, resume, blogroll, privacy details, and public profile through machine-readable endpoints.",
+      "url": "https://juanvisbal.com/.well-known/agent-skills/juanvisbal/SKILL.md",
+      "digest": "sha256:4764c40654dc53f865ec351c8497d078430aa1e716d606d34990863077190e3b"
+    }
+  ]
+}

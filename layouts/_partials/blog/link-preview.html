@@ -3,7 +3,7 @@
 {{- with partialCached "blog/og-data.html" . . }}
           <a class="link-preview" href="{{ .url }}">
             {{- with .image }}
-            <img src="{{ . }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            {{ partial "blog/preview-image.html" . }}
             {{- end }}
             <span class="link-preview-text">
               <span class="link-preview-host">{{ .host }}</span>

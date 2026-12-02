@@ -100,6 +100,10 @@ Colours are tokens in `assets/stylesheets/tokens.css` (`light-dark()`, with a sy
 
 Theme regression tests: `node --test tools/theme.test.cjs` (no extra dependencies).
 
+## Site specification
+
+`node --test tools/spec.test.cjs` builds the site and checks the Website Spec coverage baked into it: one accessible document shell per page, CSP and structured data, local assets, discovery files, feeds, headers and manifest icons. `static/_headers` carries the Cloudflare response headers. CSP is also emitted as a per-page `<meta>` policy because `_headers` cannot hash dynamic JSON-LD per page; the header adds the clickjacking policy Cloudflare needs.
+
 ## Shared layout pieces
 
 `layouts/_partials/site/`: `head-common.html` (theme setup, favicons, feeds, stylesheet), `nav.html` (breadcrumb + menu), `page-header.html` (title, `note` from front matter, optional intro/subnav), `footer.html` (with the theme toggle), `scripts.html`, `css.html`/`js.html` (fingerprinted assets).

@@ -1,0 +1,52 @@
+{{- $title := .Title | default (.Summary | plainify | htmlUnescape | truncate 60) -}}
+{{- $description := .Description | default (.Params.bio | default (.Summary | plainify | htmlUnescape | truncate 160)) | default $title -}}
+{{- $canonical := partial "site/canonical.html" . -}}
+{{- $person := dict
+  "@type" "Person"
+  "@id" (printf "%s#person" site.BaseURL)
+  "name" site.Title
+  "url" site.BaseURL
+  "image" ("images/profile.png" | absURL)
+  "jobTitle" "Senior Web Engineer"
+  "worksFor" (dict "@type" "Organization" "name" "SLTWTR")
+  "homeLocation" (dict "@type" "Place" "name" "Bogotá, Colombia")
+  "sameAs" site.Params.me
+-}}
+{{- $page := dict
+  "@type" "WebPage"
+  "@id" $canonical
+  "url" $canonical
+  "name" $title
+  "description" $description
+  "inLanguage" (site.Language.Locale | default site.Language.Lang)
+  "about" (dict "@id" (printf "%s#person" site.BaseURL))
+-}}
+{{- $graph := slice $person -}}
+{{- if .IsHome -}}
+  {{- $graph = $graph | append (dict
+    "@type" "WebSite"
+    "@id" (printf "%s#website" site.BaseURL)
+    "url" site.BaseURL
+    "name" site.Title
+    "description" $description
+    "inLanguage" (site.Language.Locale | default site.Language.Lang)
+    "author" (dict "@id" (printf "%s#person" site.BaseURL))
+  ) -}}
+{{- else if and (eq .Section "blog") .IsPage -}}
+  {{- $article := dict
+    "@type" "BlogPosting"
+    "@id" $canonical
+    "mainEntityOfPage" $canonical
+    "headline" $title
+    "description" $description
+    "inLanguage" (site.Language.Locale | default site.Language.Lang)
+    "author" (dict "@id" (printf "%s#person" site.BaseURL))
+  -}}
+  {{- with .Date }}{{ $article = merge $article (dict "datePublished" (.UTC.Format "2006-01-02T15:04:05Z07:00")) }}{{ end -}}
+  {{- with .Lastmod }}{{ $article = merge $article (dict "dateModified" (.UTC.Format "2006-01-02T15:04:05Z07:00")) }}{{ end -}}
+  {{- with partial "blog/first-image.html" . }}{{ $article = merge $article (dict "image" (. | absURL)) }}{{ end -}}
+  {{- $graph = $graph | append $article -}}
+{{- else -}}
+  {{- $graph = $graph | append $page -}}
+{{- end -}}
+{{- dict "@context" "https://schema.org" "@graph" $graph | jsonify -}}

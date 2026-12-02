@@ -1,21 +1,31 @@
 {
+  "id": "/",
   "name": "Juan Visbal",
   "short_name": "Juan Visbal",
-  "description": "Juan Visbal - Web Developer & Shopify Expert",
+  "description": "Website of Juan Visbal, a senior web engineer from Colombia.",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
     {
       "src": "/images/favicons/android-chrome-192x192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/images/favicons/android-chrome-512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/favicons/android-chrome-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
-  "start_url": "/",
-  "theme_color": "#3b6852",
-  "background_color": "#ffffff",
-  "display": "fullscreen"
+  "theme_color": "#0b120f",
+  "background_color": "#fbfefc",
+  "display": "standalone"
 }

@@ -1,1 +1,3 @@
-<script src="/fontawesome/js/all.js" data-auto-replace-svg="nest"></script>
+{{- with resources.Get "fontawesome/all.js" | resources.Minify | resources.Fingerprint "sha256" -}}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" data-auto-replace-svg="nest" defer></script>
+{{- end -}}

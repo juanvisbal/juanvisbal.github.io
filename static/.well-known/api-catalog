@@ -1,0 +1,36 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://juanvisbal.com/",
+      "describedby": [
+        { "href": "https://juanvisbal.com/llms.txt", "type": "text/markdown" },
+        { "href": "https://juanvisbal.com/.well-known/about.md", "type": "text/markdown" }
+      ],
+      "alternate": [
+        { "href": "https://juanvisbal.com/index.md", "type": "text/markdown" },
+        { "href": "https://juanvisbal.com/blog/feed.xml", "type": "application/rss+xml" },
+        { "href": "https://juanvisbal.com/blog/feed.json", "type": "application/feed+json" }
+      ],
+      "sitemap": [
+        { "href": "https://juanvisbal.com/sitemap.xml", "type": "application/xml" }
+      ],
+      "agent-skills": [
+        { "href": "https://juanvisbal.com/.well-known/agent-skills/index.json", "type": "application/json" }
+      ]
+    },
+    {
+      "anchor": "https://juanvisbal.com/privacy.html",
+      "alternate": [
+        { "href": "https://juanvisbal.com/privacy.md", "type": "text/markdown" }
+      ]
+    },
+    {
+      "anchor": "https://juanvisbal.com/blogroll.html",
+      "alternate": [
+        { "href": "https://juanvisbal.com/blogroll.md", "type": "text/markdown" },
+        { "href": "https://juanvisbal.com/blogroll.opml", "type": "text/x-opml" },
+        { "href": "https://juanvisbal.com/.well-known/following.opml", "type": "text/x-opml" }
+      ]
+    }
+  ]
+}

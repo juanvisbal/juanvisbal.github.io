@@ -1,8 +1,12 @@
 <table>
-        {{- range . }}
-        <tr>
-          <th scope="row">{{ .name }}</th>
-          <td>{{ .value }}</td>
-        </tr>
-        {{- end }}
-      </table>
+  {{- with .caption }}<caption class="visually-hidden">{{ . }}</caption>{{ end }}
+  {{- $rows := .rows | default . -}}
+  <tbody>
+  {{- range $rows }}
+  <tr>
+    <th scope="row">{{ .name }}</th>
+    <td>{{ .value }}</td>
+  </tr>
+  {{- end }}
+  </tbody>
+</table>

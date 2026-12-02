@@ -1,6 +1,7 @@
 {{- $blog := eq .Section "blog" -}}
 {{- $title := .Title | default (.Summary | plainify | htmlUnescape | truncate 60) -}}
-{{- $description := .Description | default (.Summary | plainify | htmlUnescape | truncate 160) -}}
+{{- $description := .Description | default (.Summary | plainify | htmlUnescape | truncate 160) | default $title -}}
+{{- $ogType := cond (or .IsHome .IsSection) "website" "article" -}}
 <!DOCTYPE html>
 <html lang="{{ site.Language.Locale | default site.Language.Lang }}">
 <head>
@@ -13,7 +14,7 @@
   <meta name="description" content="{{ $description }}" />
   <meta property="og:title" content="{{ $title }} · {{ site.Title }}" />
   <meta property="og:description" content="{{ $description }}" />
-  <meta property="og:type" content="article" />
+  <meta property="og:type" content="{{ $ogType }}" />
   {{- $ogImage := "" }}{{ if $blog }}{{ $ogImage = partial "blog/first-image.html" . }}{{ end }}
   {{- if not $ogImage }}{{ $ogImage = partial "site/og-card.html" . }}{{ end }}
   <meta property="og:image" content="{{ $ogImage | absURL }}" />
@@ -32,7 +33,7 @@
   {{- /* Blog pages carry their own h-entry/h-feed markup; the page-wide h-card is for the main pages. */}}
   <div class="container {{ with .Params.container_class }}{{ . }}{{ else }}{{ with .File }}{{ .ContentBaseName }}-page{{ end }}{{ end }}{{ if not $blog }} h-card{{ end }}">
     {{- if not .Params.hide_photo }}
-    <img src="/images/profile.png" alt="" class="profile-pic{{ if not $blog }} u-photo{{ end }}" />
+    <img src="/images/profile.png" alt="" class="profile-pic{{ if not $blog }} u-photo{{ end }}" width="500" height="500" decoding="async" fetchpriority="high" />
     {{- end }}
     <header class="profile site-header">
       {{ partial "site/nav.html" . }}

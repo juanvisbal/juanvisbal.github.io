@@ -1,0 +1,5 @@
+{{- $url := .Permalink -}}
+{{- if .IsHome -}}
+  {{- $url = replaceRE `index\.html$` "" site.Home.Permalink -}}
+{{- end -}}
+{{- $url -}}

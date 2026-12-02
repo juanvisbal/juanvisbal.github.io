@@ -1,0 +1,12 @@
+{{- /* Local images get dimensions from Hugo's image config; remote images keep natural size only when dimensions are supplied. */ -}}
+{{- $args := . -}}
+{{- $src := $args.src -}}
+{{- $width := $args.width -}}
+{{- $height := $args.height -}}
+{{- if and (not (and $width $height)) (strings.HasPrefix $src "/") (fileExists (printf "static%s" $src)) -}}
+  {{- with try (images.Config (printf "static%s" $src)) -}}
+    {{- with .Err }}{{ errorf "image %s: %s" $src . }}{{ end -}}
+    {{- with .Value }}{{ $width = .Width }}{{ $height = .Height }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ $args.alt }}"{{ with $args.class }} class="{{ . }}"{{ end }}{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} loading="{{ $args.loading | default "lazy" }}" decoding="async">
