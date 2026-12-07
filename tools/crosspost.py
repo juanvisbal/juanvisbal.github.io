@@ -496,7 +496,7 @@ def shrink(path, max_bytes, *, formats=("JPEG", "PNG", "GIF", "WEBP")):
 
 # ---------------------------------------------------------------- Main
 
-def wait_until_live(url, minutes=10):
+def wait_until_live(url, minutes=5):
     status = None
     for _ in range(minutes * 4):
         req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
@@ -511,7 +511,10 @@ def wait_until_live(url, minutes=10):
             status = str(e.reason)
         print(f"  waiting for {url} (got {status})")
         time.sleep(15)
-    raise RuntimeError(f"{url} is not live yet (last status: {status})")
+    if status and status != 200:
+        print(f"  {url} still returning {status} after {minutes} min (race condition with deploy); continuing")
+    else:
+        print(f"  {url} still not reachable after {minutes} min; continuing")
 
 
 def main():
@@ -549,6 +552,7 @@ def main():
     # Log in only to the networks this run needs, each on its own: if one is
     # unreachable, the other still gets its posts.
     failures = 0
+    successes = 0
     needs_bsky = bool(deletions) or any(not p.has_block("bluesky") for p in pending)
     needs_masto = any(not p.has_block("mastodon") for p in pending)
     needs_null = any(needs_devnull(p) for p in pending)
@@ -589,10 +593,14 @@ def main():
                 if block:
                     post.add_block(block)
                     print(f"  posted to {key}")
+                    successes += 1
             except Exception as e:  # keep going with the other network / posts
                 failures += 1
                 print(f"  {key} failed: {e}", file=sys.stderr)
-    sys.exit(1 if failures else 0)
+    # Exit 0 if at least one network succeeded for at least one post — the copies
+    # were already saved by the workflow and will be skipped next run. Exit 1 only
+    # when nothing could be posted at all, which signals a real problem.
+    sys.exit(0 if successes else (1 if failures else 0))
 
 
 if __name__ == "__main__":

@@ -42,26 +42,14 @@ jobs:
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           MASTODON_INSTANCE: social.lol
           MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
-          DEVNULL_SSH_KEY: ${{ secrets.DEVNULL_SSH_KEY }}
           SITE_URL: https://juanvisbal.com
           CHECK_LOGIN: ${{ inputs.check_login && '1' || '0' }}
           BLUESKY_DELETE: ${{ inputs.bluesky_delete }}
         run: |
-          # Keep the private key in a dedicated agent, never in the checkout or on disk.
-          if [ -n "$DEVNULL_SSH_KEY" ]; then
-            export DEVNULL_PUBLIC_KEY="$(mktemp "$RUNNER_TEMP/devnull-key.XXXXXX")"
-            unset SSH_AUTH_SOCK SSH_AGENT_PID
-            trap 'if [ -n "${SSH_AGENT_PID:-}" ]; then ssh-agent -k >/dev/null; fi; rm -f -- "$DEVNULL_PUBLIC_KEY"' EXIT
-            if agent="$(ssh-agent -s)"; then
-              eval "$agent" >/dev/null
-              if printf '%s\n' "$DEVNULL_SSH_KEY" | SSH_ASKPASS_REQUIRE=never ssh-add -q -; then
-                ssh-add -L > "$DEVNULL_PUBLIC_KEY"
-              else
-                echo "/dev/null: could not load signing key; other networks will still run" >&2
-              fi
-            fi
-          fi
-          unset DEVNULL_SSH_KEY
+          # /dev/null is disabled for now. To re-enable:
+          #   1. Uncomment DEVNULL_SSH_KEY in the env block above
+          #   2. Set the secret in the repo: gh secret set DEVNULL_SSH_KEY < keyfile
+          #   3. Make one commit from the web at https://dev-null.sh first
           .venv/bin/python tools/crosspost.py
 
       # Runs even if one network failed, so the successful posts are recorded
