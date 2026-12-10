@@ -43,6 +43,7 @@ import uuid
 CONTENT = pathlib.Path("content/blog")
 STATIC = pathlib.Path("static")
 CROSSPOST_SINCE = dt.date(2026, 10, 1)  # imported Micro.blog posts (newest: 2026-09-22) were already cross-posted
+DEVNULL_ENABLED = False               # set True to cross-post to /dev/null (also needs the SSH key setup)
 DEVNULL_SINCE = dt.date(2026, 10, 21)  # new network: don't backfill the existing blog
 DEVNULL_LIMIT = 4000
 DEVNULL_IMAGE_MAX = 10_240_000
@@ -519,9 +520,11 @@ def wait_until_live(url, minutes=5):
 
 def main():
     site = os.environ.get("SITE_URL", "https://juanvisbal.com")
-    devnull_enabled = bool(os.environ.get("DEVNULL_PUBLIC_KEY")) or DRY_RUN
-    if not devnull_enabled:
-        print("/dev/null disabled: configure DEVNULL_PUBLIC_KEY and load its key into ssh-agent.")
+    devnull_enabled = DEVNULL_ENABLED and (bool(os.environ.get("DEVNULL_PUBLIC_KEY")) or DRY_RUN)
+    if devnull_enabled:
+        print("/dev/null is enabled.")
+    else:
+        print("/dev/null disabled. Set DEVNULL_ENABLED = True and configure the SSH key to enable.")
     if os.environ.get("CHECK_LOGIN") == "1" and not DRY_RUN:
         bsky = Bluesky(os.environ["BLUESKY_HANDLE"], os.environ["BLUESKY_APP_PASSWORD"])
         masto = Mastodon(os.environ["MASTODON_INSTANCE"], os.environ["MASTODON_TOKEN"])
