@@ -160,6 +160,7 @@ class MainTests(PostTestCase):
             # Keep these date-sensitive tests deterministic, including on the rollout day.
             clock = stack.enter_context(mock.patch.object(c.dt, "datetime", wraps=dt.datetime))
             clock.now.return_value = dt.datetime(2026, 10, 23, tzinfo=dt.timezone.utc)
+            stack.enter_context(mock.patch.object(c, "DEVNULL_ENABLED", True))
             wait = stack.enter_context(mock.patch.object(c, "wait_until_live"))
             clients = {}
             for key, cls in (("bluesky", "Bluesky"), ("mastodon", "Mastodon"), ("devnull", "DevNull")):
