@@ -213,7 +213,7 @@ class MainTests(PostTestCase):
     def test_login_failure_is_isolated_and_successes_are_saved(self):
         post = self.post()
         code, clients, _, _ = self.run_main(failed="devnull")
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 0)  # exit 0: bluesky+mastodon succeeded
         saved = c.Post(post.path)
         self.assertTrue(saved.has_block("bluesky"))
         self.assertTrue(saved.has_block("mastodon"))
@@ -227,7 +227,7 @@ class MainTests(PostTestCase):
     def test_post_failure_does_not_block_other_networks(self):
         post = self.post()
         code, clients, _, _ = self.run_main(post_failed="bluesky")
-        self.assertEqual(code, 1)
+        self.assertEqual(code, 0)  # exit 0: mastodon+devnull succeeded
         clients["devnull"].return_value.post.assert_called_once()
         saved = c.Post(post.path)
         self.assertFalse(saved.has_block("bluesky"))
@@ -246,7 +246,7 @@ class MainTests(PostTestCase):
 
     def test_check_login_checks_signing_without_publishing(self):
         env = {"CHECK_LOGIN": "1", "BLUESKY_HANDLE": "test", "BLUESKY_APP_PASSWORD": "test", "MASTODON_INSTANCE": "example.com", "MASTODON_TOKEN": "test", "DEVNULL_PUBLIC_KEY": "test.pub"}
-        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(c, "Bluesky") as bluesky, mock.patch.object(c, "Mastodon") as mastodon, mock.patch.object(c, "DevNull") as devnull, contextlib.redirect_stdout(io.StringIO()):
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(c, "DEVNULL_ENABLED", True), mock.patch.object(c, "Bluesky") as bluesky, mock.patch.object(c, "Mastodon") as mastodon, mock.patch.object(c, "DevNull") as devnull, contextlib.redirect_stdout(io.StringIO()):
             c.main()
         devnull.assert_called_once_with("test.pub")
         for client in (bluesky, mastodon, devnull):
