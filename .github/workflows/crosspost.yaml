@@ -6,6 +6,10 @@ on:
   push:
     branches: [main]
     paths: ["content/blog/**"]
+  schedule:
+    # Import standalone social posts as blog entries every 6 hours; then crosspost.py
+    # picks them up on the next push (which this schedule also triggers).
+    - cron: "0 */6 * * *"
   workflow_dispatch:
     inputs:
       check_login:
@@ -35,6 +39,13 @@ jobs:
 
       - name: Test cross-posting
         run: .venv/bin/python -m unittest discover -s tools -p 'test_*.py'
+
+      - name: Import social posts → blog
+        env:
+          BLUESKY_HANDLE: juanvisbal.com
+          MASTODON_INSTANCE: social.lol
+          SITE_URL: https://juanvisbal.com
+        run: .venv/bin/python tools/import_social.py --days 3
 
       - name: Cross-post
         env:
