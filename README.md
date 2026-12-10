@@ -70,9 +70,17 @@ Every page's footer shows a link to the same page in the other language (`layout
 
 ## Cross-posting
 
-`.github/workflows/crosspost.yaml` runs `tools/crosspost.py` after each push to `main` that touches `content/blog/`. New posts (dated 2026-10-01 or later, not drafts, not in the future) go to Bluesky (`juanvisbal.com`) and Mastodon (`@juan@social.lol`). With /dev/null configured, posts dated 2026-10-21 or later also go there; older posts aren't backfilled. Each successful copy is committed back into the post's front matter (`bluesky`, `mastodon`, `devnull`) and skipped on later runs. A network's failure doesn't prevent posting to the others, and successful copies are saved even if another network fails. The comments box uses the Bluesky and Mastodon copies only.
+Two-way cross-posting, packaged as standalone tools:
 
-Short posts are posted in full; titled posts as title + link. Long posts are shortened with a link on Bluesky (300 characters) and /dev/null (4,000 characters). Up to 4 images with alt text on Bluesky/Mastodon; up to 3 on /dev/null, whose CLI doesn't accept alt text. JPEG, PNG and WebP are supported on /dev/null; GIFs are converted to JPEG, as are oversized images.
+| Tool | Direction | Source |
+|---|---|---|
+| [`hugo-crosspost`](https://github.com/juanvisbal/hugo-crosspost) | blog → Bluesky, Mastodon | `tools/crosspost.py` |
+| [`hugo-crosspost`](https://github.com/juanvisbal/hugo-crosspost) | Bluesky, Mastodon → blog | `tools/import_social.py` |
+| [`openheart-d1`](https://github.com/juanvisbal/openheart-d1) | Open Heart server endpoint (Cloudflare) | `functions/openheart/[[path]].js` |
+
+Both `crosspost.py` and `import_social.py` live in [`juanvisbal/hugo-crosspost`](https://github.com/juanvisbal/hugo-crosspost) — one repo, two complementary tools.
+
+The reusable [`hugo-indieweb`](https://github.com/juanvisbal/hugo-indieweb) theme component provides JSON-LD, SocialSpec, CSP, webmention, and microformats2 — the parts shared by many IndieWeb Hugo sites.
 
 ### Credentials
 
