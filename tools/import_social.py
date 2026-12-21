@@ -350,7 +350,8 @@ def create_post(post_dict):
         slug = alt
 
     # Build bundle path
-    rel_dir = f"blog/{date.year}/{date.month:02d}/{date.day:02d}"
+    # CONTENT is content/blog itself; the URL path gets the extra /blog prefix.
+    rel_dir = f"{date.year}/{date.month:02d}/{date.day:02d}"
     bundle = CONTENT / rel_dir / slug
     target = bundle / "index.md"
     if target.exists():
@@ -378,7 +379,7 @@ def create_post(post_dict):
     did = post_dict.get("did", BSKY_DID)
     link = post_dict.get("link", "")
 
-    front = f"---\ndate: {date.isoformat()}\nurl: \"/{rel_dir}/{slug}.html\"\n"
+    front = f"---\ndate: {date.isoformat()}\nurl: \"/blog/{rel_dir}/{slug}.html\"\n"
     if network == "bluesky":
         front += f"bluesky:\n  id: \"{uid}\"\n  url: \"{post_dict['uri']}\"\n  link: \"{link}\"\n  handle: \"{handle}\"\n  hostname: \"{hostname}\"\n  did: \"{did}\"\n"
     elif network == "mastodon":
