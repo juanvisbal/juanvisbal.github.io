@@ -8,6 +8,10 @@ bluesky:
   handle: "juanvisbal.com"
   hostname: "bsky.social"
   did: "did:plc:oe7zju6lj6ggta4rfpqq6mzy"
+mastodon:
+  id: "117825439703594265"
+  username: "juan"
+  hostname: "social.lol"
 ---
 
 No cheating. Share the last photo of the sky from your camera roll.

@@ -8,6 +8,10 @@ bluesky:
   handle: "juanvisbal.com"
   hostname: "bsky.social"
   did: "did:plc:oe7zju6lj6ggta4rfpqq6mzy"
+mastodon:
+  id: "117825419563436197"
+  username: "juan"
+  hostname: "social.lol"
 ---
 
 She's a TGA away from EGOT status.
