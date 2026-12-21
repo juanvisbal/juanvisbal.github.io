@@ -1,0 +1,27 @@
+{{- /*
+  A post's first photo as a dict with url, width, height: `photos`/`images`
+  front matter, else the first {{< img >}} shortcode, <img> or ![]() in the
+  post. Bundle-local names resolve to page resources (dimensions included);
+  anything else comes back as a bare URL with no dimensions.
+*/ -}}
+{{- $page := . -}}
+{{- $name := "" -}}
+{{- with $page.Params.photos }}{{ $name = index . 0 }}{{ else }}{{ with $page.Params.images }}{{ $name = index . 0 }}{{ end }}{{ end -}}
+{{- if not $name -}}
+  {{- with findRESubmatch `{{<\s*img\s+[^>]*src="([^"]+)"` $page.RawContent 1 }}{{ $name = index (index . 0) 1 }}{{ end -}}
+{{- end -}}
+{{- if not $name -}}
+  {{- with findRESubmatch `<img[^>]*\ssrc="([^"]+)"` $page.RawContent 1 }}{{ $name = index (index . 0) 1 }}{{ end -}}
+{{- end -}}
+{{- if not $name -}}
+  {{- with findRESubmatch `!\[[^\]]*\]\(([^)\s]+)` $page.RawContent 1 }}{{ $name = index (index . 0) 1 }}{{ end -}}
+{{- end -}}
+{{- $out := dict -}}
+{{- with $name -}}
+  {{- with $page.Resources.GetMatch . -}}
+    {{- $out = dict "url" .RelPermalink "width" .Width "height" .Height -}}
+  {{- else -}}
+    {{- $out = dict "url" $name -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

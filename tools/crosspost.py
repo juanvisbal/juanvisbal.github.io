@@ -161,6 +161,9 @@ class Post:
 
     def images(self):
         found = []
+        for m in re.finditer(r'{{<\s*img\s+[^>]*src="([^"]+)"[^>]*>}}', self.body):
+            alt = re.search(r'alt="([^"]*)"', m.group(0))
+            found.append((m.group(1), alt.group(1) if alt else ""))
         for m in re.finditer(r'<img\s[^>]*src="([^"]+)"[^>]*>', self.body):
             alt = re.search(r'alt="([^"]*)"', m.group(0))
             found.append((m.group(1), alt.group(1) if alt else ""))
@@ -170,8 +173,10 @@ class Post:
         for src, alt in found:
             if src.startswith("/"):
                 local = STATIC / src.lstrip("/")
-                if local.is_file():
-                    out.append((local, alt))
+            else:  # bundle-relative ({{< img >}} shortcode)
+                local = self.path.parent / src
+            if local.is_file():
+                out.append((local, alt))
         return out[:MAX_IMAGES]
 
     def add_block(self, text):
@@ -185,7 +190,8 @@ class Post:
 
 def to_segments(markdown):
     """Markdown body -> list of (text, link) segments; images and HTML tags removed."""
-    s = re.sub(r"<img\s[^>]*>", "", markdown)
+    s = re.sub(r"{{<\s*img\s+[^>]*>}}", "", markdown)
+    s = re.sub(r"<img\s[^>]*>", "", s)
     s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)
     s = re.sub(r"<[^>]+>", "", s)
     s = re.sub(r"\*\*([^*]+)\*\*|__([^_]+)__", lambda m: m.group(1) or m.group(2), s)

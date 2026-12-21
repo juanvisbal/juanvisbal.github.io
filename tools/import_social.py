@@ -35,7 +35,6 @@ import urllib.request
 import uuid
 
 CONTENT = pathlib.Path("content/blog")
-STATIC = pathlib.Path("static")
 USER_AGENT = "juanvisbal-crosspost/1.0 (+https://juanvisbal.com/blog/)"
 # DID for juanvisbal.com on Bluesky (from existing front matter)
 BSKY_DID = "did:plc:oe7zju6lj6ggta4rfpqq6mzy"
@@ -82,8 +81,8 @@ def slugify(text, maxlen=60):
     return s or uuid.uuid4().hex[:8]
 
 
-def download_image(url, date):
-    """Download an image to static/blog/uploads/YYYY/filename and return the relative path."""
+def download_image(url, target_dir):
+    """Download an image into the post's page bundle and return its filename."""
     # Sanitize filename from URL
     parsed = urllib.parse.urlparse(url)
     name = pathlib.Path(parsed.path).name
@@ -93,14 +92,14 @@ def download_image(url, date):
         name += ".jpg"
     # Limit name length to avoid filesystem issues
     name = re.sub(r"[^a-zA-Z0-9._-]", "", name)[:48]
-    target = STATIC / "blog" / "uploads" / str(date.year) / name
+    target = target_dir / name
     if target.exists():
-        return "/" + str(target.relative_to(STATIC))
-    target.parent.mkdir(parents=True, exist_ok=True)
+        return name
+    target_dir.mkdir(parents=True, exist_ok=True)
     r = request("GET", url, follow_redirects=True)
     _, raw = r
     target.write_bytes(raw)
-    return "/" + str(target.relative_to(STATIC))
+    return name
 
 
 # ── Bluesky importer ───────────────────────────────────────────────────────
@@ -280,7 +279,7 @@ def existing_social_ids():
 def slug_exists(slug):
     """Check if any blog post already uses this slug in its URL."""
     for path in CONTENT.glob("[0-9][0-9][0-9][0-9]/**/*.md"):
-        if slug in path.name:
+        if slug in path.name or slug == path.parent.name:  # index.md inside a bundle
             return True
     return False
 
@@ -327,7 +326,7 @@ def render_text(text, facets):
 
 
 def create_post(post_dict):
-    """Create a content/blog/YYYY/MM/DD/from-<network>-<id>.md file.
+    """Create a content/blog/YYYY/MM/DD/<slug>/ page bundle (index.md + images).
 
     Returns the path of the created file, or None if it was a no-op (duplicate).
     """
@@ -350,9 +349,10 @@ def create_post(post_dict):
             alt = f"from-{network}-{uid[:16]}"
         slug = alt
 
-    # Build directory path
+    # Build bundle path
     rel_dir = f"blog/{date.year}/{date.month:02d}/{date.day:02d}"
-    target = CONTENT / rel_dir / f"{slug}.md"
+    bundle = CONTENT / rel_dir / slug
+    target = bundle / "index.md"
     if target.exists():
         print(f"  {target} already exists; skipping")
         return None
@@ -364,8 +364,8 @@ def create_post(post_dict):
     # Handle images
     images = post_dict.get("images", [])
     for img_url, alt in images:
-        local_path = download_image(img_url, date)
-        body += f"\n<img src=\"{local_path}\"" + (f" alt=\"{alt}\"" if alt else "") + ">\n"
+        name = download_image(img_url, bundle)
+        body += f"\n{{{{< img src=\"{name}\"" + (f" alt=\"{alt}\"" if alt else "") + " >}}\n"
 
     # Handle link cards (Bluesky external embeds without photos)
     link_card = post_dict.get("link_card")

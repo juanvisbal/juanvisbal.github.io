@@ -6,17 +6,8 @@ custom_summary: false
 summary: ""
 date: 2026-09-20T17:40:45-0500
 lastmod: 2026-09-20T17:41:02-0500
-images:
-- /blog/uploads/2026/fd9d6ecb-4607-482b-8015-6b910d532ca3.jpg
 photos:
-- /blog/uploads/2026/fd9d6ecb-4607-482b-8015-6b910d532ca3.jpg
-photos_with_metadata:
-- url: /blog/uploads/2026/fd9d6ecb-4607-482b-8015-6b910d532ca3.jpg
-  width: 450
-  height: 600
-  sizes:
-    medium: /blog/uploads/2026/fd9d6ecb-4607-482b-8015-6b910d532ca3-m.jpg
-    small: /blog/uploads/2026/fd9d6ecb-4607-482b-8015-6b910d532ca3-s.jpg
+- fd9d6ecb-4607-482b-8015-6b910d532ca3.jpg
 url: "/blog/2026/09/20/beyond-obsessed-with-this-giant.html"
 mastodon:
   id: "117305774382156243"
@@ -32,4 +23,4 @@ bluesky:
 ---
 Beyond obsessed with this giant HR Giger book I found at a local bookshop today.
 
-<img src="/blog/uploads/2026/fd9d6ecb-4607-482b-8015-6b910d532ca3.jpg" width="450" height="600" alt="A biography and art book about HR Giger featuring his work displayed on a wooden shelf. On the cover: dark, surreal, biomechanical with a central humanoid face and skeletal figures." loading="lazy" decoding="async">
+{{< img src="fd9d6ecb-4607-482b-8015-6b910d532ca3.jpg" alt="A biography and art book about HR Giger featuring his work displayed on a wooden shelf. On the cover: dark, surreal, biomechanical with a central humanoid face and skeletal figures." >}}

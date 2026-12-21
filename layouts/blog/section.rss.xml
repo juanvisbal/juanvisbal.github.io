@@ -19,7 +19,7 @@
       {{- else -}}
       <guid>{{ .Permalink }}</guid>
       {{- end }}
-      <description>{{ (replace .Content "src=\"/blog/uploads/" (printf "src=\"%sblog/uploads/" site.BaseURL)) | html }}</description>
+      <description>{{ (partial "blog/feed-content.html" .) | html }}</description>
       <source:markdown>{{ .RawContent | html }}</source:markdown>
     </item>
     {{ end }}

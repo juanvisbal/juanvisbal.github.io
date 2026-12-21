@@ -1,0 +1,11 @@
+{{- /*
+  Post HTML ready for feeds: root-relative src/href become absolute (feed
+  readers don't resolve against the site), and srcset/sizes are dropped since
+  their URLs are root-relative too — readers fall back to src.
+*/ -}}
+{{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+{{- $c := .Content -}}
+{{- $c = replaceRE `\s(srcset|sizes)="[^"]*"` "" $c -}}
+{{- $c = replace $c `src="/` (printf `src="%s/` $base) -}}
+{{- $c = replace $c `href="/` (printf `href="%s/` $base) -}}
+{{- return $c -}}

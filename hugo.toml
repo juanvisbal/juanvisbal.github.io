@@ -26,6 +26,11 @@ rssLimit = 25
 [pagination]
   pagerSize = 25
 
+# Downscale with Lanczos (default Box is visibly soft) and encode WebP at q90.
+[imaging]
+  resampleFilter = "Lanczos"
+  quality = 90
+
 [markup.goldmark.renderer]
   unsafe = true
 
@@ -37,7 +42,7 @@ rssLimit = 25
   [cascade.target]
     path = "{/blog,/blog/**}"
 
-# Blog posts: content/blog/YYYY/MM/DD/<slug>.md, served at /blog/YYYY/MM/DD/<slug>.html.
+# Blog posts: content/blog/YYYY/MM/DD/<slug>/ page bundles, served at /blog/YYYY/MM/DD/<slug>.html.
 [[cascade]]
   layout = "post"
   [cascade.target]

@@ -56,8 +56,8 @@ Every page's footer shows a link to the same page in the other language (`layout
 
 ## Blog
 
-- New post: `hugo new content blog/YYYY/MM/DD/<slug>.md`, write below the front matter, push.
-- Images: `static/blog/uploads/YYYY/`, referenced as `/blog/uploads/...`.
+- New post: `hugo new content blog/YYYY/MM/DD/<slug>/index.md` (a page bundle), write below the front matter, push.
+- Images live in the post's bundle next to `index.md`, referenced with `{{< img src="name.jpg" alt="…" >}}`; the shortcode serves WebP at 1x/2x the 450px column and links to the original.
 - Feeds: `/blog/feed.xml` and `/blog/feed.json`. Imported posts keep their Micro.blog `guid`, so readers don't show them again.
 - Design: the blog uses the main site's layout (`layouts/baseof.html`) and stylesheets, plus `assets/stylesheets/blog.css`. Templates in `layouts/blog/` apply only to `/blog/`. The feed templates started from Minimism (MIT, see `layouts/blog/LICENSE-minimism`).
 - Replies: `data/blog/replies_*.json` (Micro.blog export) at `/blog/replies/`, each row tagged with the network it came from (`layouts/_partials/blog/reply-network.html`); Mastodon replies load live via `assets/js/replies.js` from the `mastodon` account in `content/blog/replies.md`.

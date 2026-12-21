@@ -6,17 +6,8 @@ custom_summary: false
 summary: ""
 date: 2026-06-09T21:02:19-0500
 lastmod: 2026-06-09T21:02:23-0500
-images:
-- /blog/uploads/2026/screenshot-2026-06-09-at-9.01.23pm.jpg
 photos:
-- /blog/uploads/2026/screenshot-2026-06-09-at-9.01.23pm.jpg
-photos_with_metadata:
-- url: /blog/uploads/2026/screenshot-2026-06-09-at-9.01.23pm.jpg
-  width: 600
-  height: 473
-  sizes:
-    medium: /blog/uploads/2026/screenshot-2026-06-09-at-9.01.23pm-m.jpg
-    small: /blog/uploads/2026/screenshot-2026-06-09-at-9.01.23pm-s.jpg
+- screenshot-2026-06-09-at-9.01.23pm.jpg
 url: "/blog/2026/06/09/pokemn-emerald-running-on-your.html"
 linkedin:
   id: "7470294255375196160"
@@ -34,4 +25,4 @@ Pokemón Emerald running on your browser using WebAssembly! 🤯
 [https://pokeemerald.com](https://pokeemerald.com)
 
 
-<img src="/blog/uploads/2026/screenshot-2026-06-09-at-9.01.23pm.jpg" width="600" height="473" alt="" loading="lazy" decoding="async">
+{{< img src="screenshot-2026-06-09-at-9.01.23pm.jpg" alt="" >}}

@@ -4,8 +4,8 @@
       <div class="photo-grid">
         {{- range partial "blog/all-posts.html" . }}
         {{- $p := . }}
-        {{- with partial "blog/first-image.html" . }}
-        <a href="{{ $p.RelPermalink }}">{{ partial "site/image.html" (dict "src" . "alt" ($p.Title | default ($p.Summary | plainify | htmlUnescape | truncate 80)) "loading" "lazy") }}</a>
+        {{- with partial "blog/first-photo.html" . }}
+        <a href="{{ $p.RelPermalink }}"><img src="{{ .url }}" alt="{{ $p.Title | default ($p.Summary | plainify | htmlUnescape | truncate 80) }}"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }} loading="lazy" decoding="async"></a>
         {{- end }}
         {{- end }}
       </div>

@@ -1,0 +1,27 @@
+{{- /*
+  Bundle image: serves a WebP srcset at 1x/2x the 450px content column and
+  links through to the untouched original, Marius-style (minus the dithering).
+  Lanczos resampling and q90 come from [imaging] in hugo.toml / the spec.
+
+  Usage: {{< img src="photo.jpg" alt="…" >}} where photo.jpg sits in the
+  post's page bundle. Images at or below the column width are served as-is.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- with $.Page.Resources.GetMatch $src -}}
+  {{- $orig := . -}}
+  {{- if gt $orig.Width 450 -}}
+    {{- $w1x := $orig.Process "resize 450x webp q90" -}}
+    {{- $srcset := printf "%s %dw" $w1x.RelPermalink $w1x.Width -}}
+    {{- $big := $orig -}}
+    {{- if gt $orig.Width 900 -}}
+      {{- $big = $orig.Process "resize 900x webp q90" -}}
+    {{- end -}}
+    {{- $srcset = printf "%s, %s %dw" $srcset $big.RelPermalink $big.Width -}}
+<a href="{{ $orig.RelPermalink }}"><img src="{{ $w1x.RelPermalink }}" srcset="{{ $srcset }}" sizes="(max-width: 450px) 100vw, 450px" width="{{ $w1x.Width }}" height="{{ $w1x.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async"></a>
+  {{- else -}}
+<img src="{{ $orig.RelPermalink }}" width="{{ $orig.Width }}" height="{{ $orig.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- end -}}
+{{- else -}}
+  {{- errorf "img shortcode: %q not found in bundle of %s" $src $.Page.Path -}}
+{{- end -}}

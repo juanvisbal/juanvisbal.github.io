@@ -17,7 +17,7 @@
 				{{ if .Title -}}
 				"title": {{ .Title | jsonify }},
 				{{- end -}}
-				{{- $s := (replace .Content "src=\"/blog/uploads/" (printf "src=\"%sblog/uploads/" site.BaseURL)) | jsonify -}}
+				{{- $s := (partial "blog/feed-content.html" .) | jsonify -}}
 				{{- $s := replace $s "\\u003c" "<" -}}
 				{{- $s := replace $s "\\u003e" ">" -}}
 				{{- $s := replace $s "\\u0026" "&" }}

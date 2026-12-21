@@ -15,4 +15,4 @@ mastodon:
 ---
 Between the presidential elections in Brazil and the U.S. mid-terms, my hope has been restored.
 
-<img src="/blog/uploads/2026/between-the-presidential-elections-in.jpg" alt="An IG post from Michelle Pfeifer, a selfie captioned that shes feeling good.">
+{{< img src="between-the-presidential-elections-in.jpg" alt="An IG post from Michelle Pfeifer, a selfie captioned that shes feeling good." >}}
