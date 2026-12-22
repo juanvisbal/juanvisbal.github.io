@@ -263,15 +263,19 @@ def existing_social_ids():
             continue
         front = m.group(1)
 
-        # Bluesky: url field contains the at:// URI
-        bsky_m = re.search(r"^bluesky:\s*\n\s+url:\s*\"(at://[^\"]+)\"", front, re.M)
-        if bsky_m:
-            bsky.add(bsky_m.group(1))
-
-        # Mastodon: id field
-        masto_m = re.search(r"^mastodon:\s*\n\s+id:\s*\"(\d+)\"", front, re.M)
-        if masto_m:
-            masto.add(masto_m.group(1))
+        # Network blocks (`bluesky:` / `mastodon:` followed by indented keys) hold the
+        # original's id; key order varies (import_social writes id before url), so
+        # search the whole block rather than the line after the key.
+        for block_m in re.finditer(r"^(bluesky|mastodon):[^\n]*\n((?:[ \t]+[^\n]*|[ \t]*)(?:\n(?:[ \t]+[^\n]*|[ \t]*))*)", front, re.M):
+            block = block_m.group(2)
+            if block_m.group(1) == "bluesky":
+                bsky_m = re.search(r"^\s+url:\s*\"(at://[^\"]+)\"", block, re.M)
+                if bsky_m:
+                    bsky.add(bsky_m.group(1))
+            else:
+                masto_m = re.search(r"^\s+id:\s*\"(\d+)\"", block, re.M)
+                if masto_m:
+                    masto.add(masto_m.group(1))
 
     return bsky, masto
 
